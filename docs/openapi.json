@@ -1,0 +1,321 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "RiskLens Deployed ML Decision Service",
+  "version": "1.0.0"
+ },
+ "paths": {
+  "/health": {
+   "get": {
+    "summary": "Health",
+    "operationId": "health_health_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "type": "object",
+         "title": "Response Health Health Get"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/predict": {
+   "post": {
+    "summary": "Predict",
+    "operationId": "predict_predict_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CustomerRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/DecisionResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "schemas": {
+   "CustomerRequest": {
+    "properties": {
+     "age": {
+      "type": "integer",
+      "maximum": 95.0,
+      "minimum": 18.0,
+      "title": "Age",
+      "description": "age in years, data range 18-95"
+     },
+     "balance": {
+      "type": "integer",
+      "maximum": 102127.0,
+      "minimum": -8019.0,
+      "title": "Balance",
+      "description": "average yearly balance in euros"
+     },
+     "day": {
+      "type": "integer",
+      "maximum": 31.0,
+      "minimum": 1.0,
+      "title": "Day",
+      "description": "day of the last contact in the campaign"
+     },
+     "campaign": {
+      "type": "integer",
+      "maximum": 63.0,
+      "minimum": 1.0,
+      "title": "Campaign",
+      "description": "contacts during this campaign, including this one"
+     },
+     "pdays": {
+      "type": "integer",
+      "maximum": 871.0,
+      "minimum": -1.0,
+      "title": "Pdays",
+      "description": "days since the previous campaign contact, -1 if none"
+     },
+     "previous": {
+      "type": "integer",
+      "maximum": 275.0,
+      "minimum": 0.0,
+      "title": "Previous",
+      "description": "contacts before this campaign"
+     },
+     "job": {
+      "type": "string",
+      "enum": [
+       "admin.",
+       "blue-collar",
+       "entrepreneur",
+       "housemaid",
+       "management",
+       "retired",
+       "self-employed",
+       "services",
+       "student",
+       "technician",
+       "unemployed",
+       "unknown"
+      ],
+      "title": "Job"
+     },
+     "marital": {
+      "type": "string",
+      "enum": [
+       "divorced",
+       "married",
+       "single"
+      ],
+      "title": "Marital"
+     },
+     "education": {
+      "type": "string",
+      "enum": [
+       "primary",
+       "secondary",
+       "tertiary",
+       "unknown"
+      ],
+      "title": "Education"
+     },
+     "default": {
+      "type": "string",
+      "enum": [
+       "no",
+       "yes"
+      ],
+      "title": "Default"
+     },
+     "housing": {
+      "type": "string",
+      "enum": [
+       "no",
+       "yes"
+      ],
+      "title": "Housing"
+     },
+     "loan": {
+      "type": "string",
+      "enum": [
+       "no",
+       "yes"
+      ],
+      "title": "Loan"
+     },
+     "contact": {
+      "type": "string",
+      "enum": [
+       "cellular",
+       "telephone",
+       "unknown"
+      ],
+      "title": "Contact"
+     },
+     "month": {
+      "type": "string",
+      "enum": [
+       "jan",
+       "feb",
+       "mar",
+       "apr",
+       "may",
+       "jun",
+       "jul",
+       "aug",
+       "sep",
+       "oct",
+       "nov",
+       "dec"
+      ],
+      "title": "Month"
+     },
+     "poutcome": {
+      "type": "string",
+      "enum": [
+       "failure",
+       "other",
+       "success",
+       "unknown"
+      ],
+      "title": "Poutcome"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "age",
+     "balance",
+     "day",
+     "campaign",
+     "pdays",
+     "previous",
+     "job",
+     "marital",
+     "education",
+     "default",
+     "housing",
+     "loan",
+     "contact",
+     "month",
+     "poutcome"
+    ],
+    "title": "CustomerRequest",
+    "description": "One customer at the moment the campaign decides whether to call."
+   },
+   "DecisionResponse": {
+    "properties": {
+     "probability": {
+      "type": "number",
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Probability",
+      "description": "probability the customer subscribes"
+     },
+     "decision": {
+      "type": "string",
+      "enum": [
+       "contact",
+       "do_not_contact"
+      ],
+      "title": "Decision"
+     },
+     "threshold_used": {
+      "type": "number",
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Threshold Used"
+     }
+    },
+    "type": "object",
+    "required": [
+     "probability",
+     "decision",
+     "threshold_used"
+    ],
+    "title": "DecisionResponse"
+   },
+   "HTTPValidationError": {
+    "properties": {
+     "detail": {
+      "items": {
+       "$ref": "#/components/schemas/ValidationError"
+      },
+      "type": "array",
+      "title": "Detail"
+     }
+    },
+    "type": "object",
+    "title": "HTTPValidationError"
+   },
+   "ValidationError": {
+    "properties": {
+     "loc": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        }
+       ]
+      },
+      "type": "array",
+      "title": "Location"
+     },
+     "msg": {
+      "type": "string",
+      "title": "Message"
+     },
+     "type": {
+      "type": "string",
+      "title": "Error Type"
+     },
+     "input": {
+      "title": "Input"
+     },
+     "ctx": {
+      "type": "object",
+      "title": "Context"
+     }
+    },
+    "type": "object",
+    "required": [
+     "loc",
+     "msg",
+     "type"
+    ],
+    "title": "ValidationError"
+   }
+  }
+ }
+}

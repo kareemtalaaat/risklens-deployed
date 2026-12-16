@@ -188,12 +188,16 @@ def main() -> None:
           f"| at {threshold:.2f}: cost {at_threshold['total_cost']:,.0f}")
 
     # a drift reference: the training distribution the monitor compares against
-    reference = {
-        column: {"mean": float(X_train[column].mean()), "std": float(X_train[column].std()),
-                 "bins": np.quantile(X_train[column].dropna(),
-                                     [0, .1, .2, .3, .4, .5, .6, .7, .8, .9, 1]).tolist()}
-        for column in cfg["data"]["numeric"]
-    }
+    rng = np.random.default_rng(int(cfg["split"]["random_state"]))
+    reference = {}
+    for column in cfg["data"]["numeric"]:
+        values = X_train[column].dropna().to_numpy()
+        sample = rng.choice(values, size=min(2000, len(values)), replace=False)
+        reference[column] = {
+            "mean": float(np.mean(values)), "std": float(np.std(values)),
+            "bins": np.quantile(values, [0, .1, .2, .3, .4, .5, .6, .7, .8, .9, 1]).tolist(),
+            "reference_values": sample.tolist(),
+        }
     resolve(cfg["paths"]["drift_reference"]).write_text(json.dumps(reference, indent=2) + "\n")
 
     with mlflow.start_run(run_name=f"final-{chosen}"):
