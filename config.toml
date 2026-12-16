@@ -1,0 +1,64 @@
+# RiskLens Deployed: every tunable value and path lives here.
+[paths]
+raw_data = "data/raw/bank-full.csv"
+model = "models/risklens.joblib"
+metrics = "reports/metrics.json"
+prediction_log = "reports/predictions.jsonl"
+drift_reference = "reports/drift_reference.json"
+
+[data]
+target = "y"
+positive_label = "yes"
+excluded_columns = ["duration"]   # only known after the call: see SCOPING.md
+numeric = ["age", "balance", "day", "campaign", "pdays", "previous"]
+categorical = ["job", "marital", "education", "default", "housing", "loan",
+               "contact", "month", "poutcome"]
+# limits used by the API schema, taken from the data ranges
+age_min = 18
+age_max = 95
+balance_min = -8019
+balance_max = 102127
+campaign_min = 1
+campaign_max = 63
+pdays_min = -1
+pdays_max = 871
+previous_min = 0
+previous_max = 275
+
+[split]
+test_size = 0.2
+random_state = 42
+
+[cv]
+n_splits = 5
+random_state = 42
+
+[cost]
+cost_false_negative = 20.0
+cost_false_positive = 1.0
+sensitivity = [10.0, 20.0, 40.0]
+
+[selection]
+# Written before the results: prefer the simpler model unless the more complex
+# one's mean CV PR-AUC exceeds the simpler one's by more than one standard
+# deviation of the fold-to-fold difference.
+noise_multiplier = 1.0
+
+[models.logistic]
+C = 1.0
+max_iter = 2000
+
+[models.random_forest]
+n_estimators = 300
+max_depth = 16
+min_samples_leaf = 5
+n_jobs = -1
+
+[models.lightgbm]
+n_estimators = 400
+learning_rate = 0.05
+num_leaves = 31
+
+[mlflow]
+experiment_name = "risklens-deployed"
+tracking_uri = "sqlite:///mlflow.db"
