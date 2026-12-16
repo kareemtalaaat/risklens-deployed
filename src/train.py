@@ -129,6 +129,9 @@ def main() -> None:
     best = results[best_name]["pr_auc_mean"]
     chosen = best_name
     for name in SIMPLICITY_ORDER:  # simpler models get the benefit of the doubt
+        if name == best_name:
+            print(f"the best model is {best_name}; no simpler model is within its noise")
+            break
         diff = best - results[name]["pr_auc_mean"]
         fold_diff = np.array(results[best_name]["folds"]) - np.array(results[name]["folds"])
         noise = float(cfg["selection"]["noise_multiplier"]) * float(fold_diff.std(ddof=1))
@@ -206,7 +209,14 @@ def main() -> None:
                             "test_precision": at_threshold["precision"],
                             "test_recall": at_threshold["recall"]})
         mlflow.log_artifact(str(out), artifact_path="reports")
-        mlflow.sklearn.log_model(model, name="model")
+        mlflow.sklearn.log_model(
+            model, name="model",
+            # mlflow 3.x refuses to pickle a pipeline that holds a LightGBM
+            # booster unless the types are declared safe; these are the types
+            # scikit-learn and lightgbm produce, nothing third-party
+            skops_trusted_types=["collections.OrderedDict", "lightgbm.basic.Booster",
+                                 "lightgbm.sklearn.LGBMClassifier", "numpy.dtype"],
+        )
         run_id = mlflow.active_run().info.run_id
     print(f"mlflow final run: {run_id}")
 
