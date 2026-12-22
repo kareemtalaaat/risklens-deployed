@@ -7,6 +7,9 @@ monitor that says when the ranking has stopped meaning anything.
 Built on the UCI Bank Marketing dataset (45,211 rows, CC BY 4.0). The target is
 whether the customer subscribed to a term deposit.
 
+Live demo: **https://risklens-deployed-4br9lhu2cmzkwh5s89htcg.streamlit.app/** (Streamlit Community
+Cloud, Python 3.12, deploys `streamlit_app.py` from this repository).
+
 Deck: [reports/risklens-deployed-deck.pdf](reports/risklens-deployed-deck.pdf) (8 slides)
 
 ## In plain terms
@@ -184,8 +187,10 @@ from `config.toml` in about 100 seconds on one CPU core.
 
 ## Next steps
 
-1. **Deploy the demo** on Streamlit Community Cloud from this repository, file
-   `streamlit_app.py`, and put the public URL in the README.
+1. **The demo is deployed** at
+   https://risklens-deployed-4br9lhu2cmzkwh5s89htcg.streamlit.app/ and a scored request
+   through the form returns a probability and a decision. Keep it awake, or accept the
+   cold start.
 2. **Refit on operator data** before a single call is made. The file here is
    2008-2010 Portuguese retail banking; the base rate and the category set will not
    transfer.
@@ -198,9 +203,11 @@ from `config.toml` in about 100 seconds on one CPU core.
 
 ## What is not claimed
 
-- **No public demo, and the container was not run.** This build machine has no Docker
-  daemon and no deployment target. The `Dockerfile` and the Streamlit app are in the
-  repo; the app served HTTP 200 locally, the image was never built.
+- **The container was not run.** This build machine has no Docker daemon. The
+  `Dockerfile` is in the repo and its pip step is exercised in a clean virtual
+  environment, but the image itself was never built or started, so there is no
+  `whoami` evidence from a container. The public demo runs the Streamlit app directly,
+  not the image.
 - **No fairness audit.** The dataset records no protected attributes, so one is not
   possible on this file. That is a limitation of the data, not an omission.
 - **No causal claim.** A high probability is not evidence that a call causes a
