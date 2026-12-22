@@ -1,7 +1,4 @@
-"""Streamlit demo for the RiskLens decision service.
-
-    streamlit run streamlit_app.py
-"""
+"""Streamlit demo for the RiskLens decision service. streamlit run streamlit_app.py"""
 
 from __future__ import annotations
 

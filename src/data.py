@@ -1,7 +1,4 @@
-"""Load the bank marketing file, drop the leakage column, and split.
-
-`duration` is excluded because it is only known after the call: see SCOPING.md.
-"""
+"""Load the bank marketing file, drop the leakage column, and split. `duration` is excluded because it is only known after the call: see SCOPING.md."""
 
 from __future__ import annotations
 

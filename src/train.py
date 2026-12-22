@@ -1,10 +1,4 @@
-"""Train, compare, choose, set the threshold on out-of-fold predictions, score once.
-
-    python -m src.train
-
-Every candidate is logged to MLflow as its own run with cross-validated metrics
-only; the final model gets a run with the single test evaluation and the artifact.
-"""
+"""Train, compare, choose, set the threshold on out-of-fold predictions, score once. python -m src.train Every candidate is logged to MLflow as its own run with cross-validated metrics only; the final model gets a run with the single test evaluation and the artifact."""
 
 from __future__ import annotations
 
@@ -128,7 +122,7 @@ def main() -> None:
     best_name = max(results, key=lambda n: results[n]["pr_auc_mean"])
     best = results[best_name]["pr_auc_mean"]
     chosen = best_name
-    for name in SIMPLICITY_ORDER:  # simpler models get the benefit of the doubt
+    for name in SIMPLICITY_ORDER:                                               
         if name == best_name:
             print(f"the best model is {best_name}; no simpler model is within its noise")
             break
@@ -187,7 +181,7 @@ def main() -> None:
     print(f"test PR-AUC {metrics['test']['pr_auc']:.4f} | at 0.5: cost {at_half['total_cost']:,.0f} "
           f"| at {threshold:.2f}: cost {at_threshold['total_cost']:,.0f}")
 
-    # a drift reference: the training distribution the monitor compares against
+                                                                               
     rng = np.random.default_rng(int(cfg["split"]["random_state"]))
     reference = {}
     for column in cfg["data"]["numeric"]:
@@ -215,9 +209,9 @@ def main() -> None:
         mlflow.log_artifact(str(out), artifact_path="reports")
         mlflow.sklearn.log_model(
             model, name="model",
-            # mlflow 3.x refuses to pickle a pipeline that holds a LightGBM
-            # booster unless the types are declared safe; these are the types
-            # scikit-learn and lightgbm produce, nothing third-party
+                                                                           
+                                                                             
+                                                                    
             skops_trusted_types=["collections.OrderedDict", "lightgbm.basic.Booster",
                                  "lightgbm.sklearn.LGBMClassifier", "numpy.dtype"],
         )

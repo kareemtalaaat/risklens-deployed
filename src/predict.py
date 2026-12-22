@@ -1,11 +1,4 @@
-"""Score one customer and append the decision to the prediction log.
-
-    python -m src.predict --age 41 --balance 1200 --campaign 2 --job management ...
-
-Every call is appended to reports/predictions.jsonl with a timestamp, the inputs,
-the probability and the decision, which is what the drift monitor and the
-retraining checklist read.
-"""
+"""Score one customer and append the decision to the prediction log. python -m src.predict --age 41 --balance 1200 --campaign 2 --job management ... Every call is appended to reports/predictions.jsonl with a timestamp, the inputs, the probability and the decision, which is what the drift monitor and the retraining checklist read."""
 
 from __future__ import annotations
 

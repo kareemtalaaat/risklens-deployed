@@ -1,13 +1,4 @@
-"""Drift check: PSI and KS against the training reference.
-
-    python -m monitoring.drift_check
-
-Compares a batch of recent feature values against the reference written by
-training (mean, standard deviation, decile bins and a 2,000-value sample per
-numeric feature). Two simulated shifts of `balance` show the two tests disagreeing
-in a way worth knowing about: PSI with ten decile bins is conservative on a
-heavy-tailed feature, while the KS test fires immediately.
-"""
+"""Drift check: PSI and KS against the training reference. python -m monitoring.drift_check Compares a batch of recent feature values against the reference written by training (mean, standard deviation, decile bins and a 2,000-value sample per numeric feature). Two simulated shifts of `balance` show the two tests disagreeing in a way worth knowing about: PSI with ten decile bins is conservative on a heavy-tailed feature, while the KS test fires immediately."""
 
 from __future__ import annotations
 
@@ -37,7 +28,7 @@ def check_batch(reference: dict, batch: pd.DataFrame, numeric: list[str]) -> pd.
     rows = []
     for column in numeric:
         bins = np.array(reference[column]["bins"])
-        bins = np.unique(bins)  # duplicated edges break the histogram
+        bins = np.unique(bins)                                        
         reference_values = np.array(reference[column]["reference_values"])
         ref_counts, _ = np.histogram(reference_values, bins=bins)
         cur_counts, _ = np.histogram(batch[column].dropna().to_numpy(), bins=bins)

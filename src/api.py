@@ -1,11 +1,4 @@
-"""FastAPI service for the term deposit decision.
-
-    uvicorn src.api:app --host 0.0.0.0 --port 8000
-
-The model is loaded once at startup. The request schema carries the data ranges
-from config.toml, a Literal for every categorical field and extra="forbid"; the
-response returns a probability in [0, 1] and a decision.
-"""
+"""FastAPI service for the term deposit decision. uvicorn src.api:app --host 0.0.0.0 --port 8000 The model is loaded once at startup. The request schema carries the data ranges from config.toml, a Literal for every categorical field and extra="forbid"; the response returns a probability in [0, 1] and a decision."""
 
 from __future__ import annotations
 

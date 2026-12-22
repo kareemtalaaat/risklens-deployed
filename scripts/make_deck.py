@@ -1,8 +1,4 @@
-"""Build the 8-slide project deck (reports/risklens-deployed-deck.pdf).
-
-Every number is read from the artefacts in reports/ produced by src/train.py and
-monitoring/drift_check.py, so the deck cannot drift from the run.
-"""
+"""Build the 8-slide project deck (reports/risklens-deployed-deck.pdf). Every number is read from the artefacts in reports/ produced by src/train.py and monitoring/drift_check.py, so the deck cannot drift from the run."""
 import csv
 import json
 import os
@@ -82,7 +78,7 @@ def main():
 
     out = os.path.join(REPORTS, "risklens-deployed-deck.pdf")
     with PdfPages(out) as pdf:
-        # 1 title
+                 
         fig = plt.figure(figsize=(W, H), dpi=150)
         fig.patch.set_facecolor("white")
         fig.text(0.06, 0.72, "RiskLens Deployed", fontsize=44, weight="bold", color=INK)
@@ -96,7 +92,7 @@ def main():
                  fontsize=11, color=MUTED)
         pdf.savefig(fig); plt.close(fig)
 
-        # 2 problem
+                   
         fig = page(pdf, "The decision: who to call today", "problem")
         bullets(fig, [
             "A retail bank runs outbound campaigns for term deposits. Each call costs money and",
@@ -112,7 +108,7 @@ def main():
         ], gap=0.058, size=14)
         pdf.savefig(fig); plt.close(fig)
 
-        # 3 data + leakage
+                          
         fig = page(pdf, "Data, target, and the one column I refused to use", "data")
         bullets(fig, [
             "UCI Bank Marketing (CC BY 4.0): 45,211 rows, 16 columns, no direct identifiers.",
@@ -128,7 +124,7 @@ def main():
         ], gap=0.058, size=14)
         pdf.savefig(fig); plt.close(fig)
 
-        # 4 model selection chart
+                                 
         fig = page(pdf, "Four candidates, one pre-registered rule", "model selection")
         ax = fig.add_axes([0.09, 0.20, 0.42, 0.50])
         ax.bar(labels, means, yerr=stds, capsize=5, color=["#c9ced6", "#9db4c6", "#6f96b3", ACCENT])
@@ -147,7 +143,7 @@ def main():
                  fontsize=13, color=WARN, va="top")
         pdf.savefig(fig); plt.close(fig)
 
-        # 5 threshold + cost
+                            
         fig = page(pdf, "The threshold is a budget decision", "cost-sensitive decisions")
         ax = fig.add_axes([0.08, 0.16, 0.44, 0.55])
         ax.plot(xs, cost, color=ACCENT, lw=2)
@@ -167,7 +163,7 @@ def main():
                  fontsize=12.5, va="top", color=INK)
         pdf.savefig(fig); plt.close(fig)
 
-        # 6 test performance
+                            
         fig = page(pdf, "What the ranking is worth", "results")
         bullets(fig, [
             f"Test PR-AUC {t['pr_auc']:.4f} against a {means[0]:.4f} prior baseline"
@@ -184,7 +180,7 @@ def main():
         ], gap=0.058, size=14)
         pdf.savefig(fig); plt.close(fig)
 
-        # 7 monitoring
+                      
         fig = page(pdf, "Monitoring: PSI with a KS cross-check", "operations")
         ax = fig.add_axes([0.08, 0.18, 0.40, 0.52])
         scen = ["unchanged", "balance x2", "balance x5"]
@@ -206,7 +202,7 @@ def main():
                  fontsize=12.5, va="top")
         pdf.savefig(fig); plt.close(fig)
 
-        # 8 limits
+                  
         fig = page(pdf, "What is not claimed", "limits")
         bullets(fig, [
             "- No public demo and no container run: this build host has no Docker daemon and no",
