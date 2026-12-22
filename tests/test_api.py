@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import json
+
 import pytest
 from fastapi.testclient import TestClient
 
@@ -19,6 +21,13 @@ VALID = {
 def client():
     with TestClient(app) as c:
         yield c
+
+
+@pytest.fixture(autouse=True)
+def prediction_log(tmp_path, monkeypatch):
+    path = tmp_path / "predictions.jsonl"
+    monkeypatch.setenv("RISKLENS_PREDICTION_LOG", str(path))
+    return path
 
 
 def test_health(client):
@@ -57,3 +66,22 @@ def test_invalid_requests_are_rejected(client, payload):
 def test_boundary_values_are_accepted(client):
     payload = {**VALID, "age": 18, "balance": -8019, "pdays": -1, "campaign": 1}
     assert client.post("/predict", json=payload).status_code == 200
+
+
+def test_every_request_is_written_to_the_prediction_log(client, prediction_log):
+    client.post("/predict", json=VALID)
+    lines = prediction_log.read_text(encoding="utf-8").strip().splitlines()
+    assert len(lines) >= 1
+    record = json.loads(lines[-1])
+    assert set(record) == {"scored_at_utc", "inputs", "probability", "threshold", "decision", "model"}
+    assert record["inputs"]["age"] == VALID["age"]
+    assert record["decision"] in {"contact", "do_not_contact"}
+    assert record["probability"] == round(record["probability"], 6)
+
+
+def test_the_log_grows_by_one_per_request(client, prediction_log):
+    before = len(prediction_log.read_text(encoding="utf-8").strip().splitlines()) if prediction_log.exists() else 0
+    client.post("/predict", json=VALID)
+    client.post("/predict", json={**VALID, "age": 30})
+    after = len(prediction_log.read_text(encoding="utf-8").strip().splitlines())
+    assert after == before + 2
