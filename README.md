@@ -55,7 +55,8 @@ tests/                 13 tests: API schema and leakage rejection, drift logic
 ## Run it
 
 ```bash
-pip install -r requirements.txt
+pip install -r requirements.txt          # serving only: the API and the Streamlit screen
+pip install -r requirements-dev.txt      # adds training, drift and test dependencies
 # data/raw/bank-additional-full.csv from
 # https://archive.ics.uci.edu/dataset/222/bank+marketing
 python -m src.train                 # ~100 s on one CPU core; writes models/, reports/, mlflow.db

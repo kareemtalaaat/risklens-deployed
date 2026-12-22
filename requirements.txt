@@ -2,14 +2,10 @@ pandas==2.3.3
 numpy==2.2.6
 scikit-learn==1.7.2
 joblib==1.6.0
-lightgbm==4.7.0
-scipy==1.15.3
 fastapi==0.162.5
 uvicorn==0.41.0
 pydantic==2.14.4
 streamlit==1.65.0
 requests==2.32.5
-mlflow==3.18.1
 tomli==2.5.0
-pytest==8.4.2
-httpx==0.29.0
+lightgbm==4.7.0
