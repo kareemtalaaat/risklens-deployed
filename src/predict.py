@@ -22,11 +22,13 @@ def score(payload: dict) -> dict:
     probability = float(model.predict_proba(frame)[0, 1])
     record = {
         "scored_at_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-        "inputs": payload,
-        "probability": round(probability, 6),
-        "threshold": threshold,
-        "decision": "contact" if probability >= threshold else "do_not_contact",
-        "model": metrics["chosen_model"],
+        "features": payload,
+        "output": {
+            "probability": round(probability, 6),
+            "threshold": threshold,
+            "decision": "contact" if probability >= threshold else "do_not_contact",
+            "model": metrics["chosen_model"],
+        },
     }
     log_path = resolve(cfg["paths"]["prediction_log"])
     log_path.parent.mkdir(parents=True, exist_ok=True)

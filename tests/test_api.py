@@ -73,10 +73,12 @@ def test_every_request_is_written_to_the_prediction_log(client, prediction_log):
     lines = prediction_log.read_text(encoding="utf-8").strip().splitlines()
     assert len(lines) >= 1
     record = json.loads(lines[-1])
-    assert set(record) == {"scored_at_utc", "inputs", "probability", "threshold", "decision", "model"}
-    assert record["inputs"]["age"] == VALID["age"]
-    assert record["decision"] in {"contact", "do_not_contact"}
-    assert record["probability"] == round(record["probability"], 6)
+    assert set(record) == {"scored_at_utc", "features", "output"}
+    assert set(record["features"]) == set(VALID)
+    assert record["features"]["age"] == VALID["age"]
+    assert set(record["output"]) == {"probability", "threshold", "decision", "model"}
+    assert record["output"]["decision"] in {"contact", "do_not_contact"}
+    assert record["output"]["probability"] == round(record["output"]["probability"], 6)
 
 
 def test_the_log_grows_by_one_per_request(client, prediction_log):

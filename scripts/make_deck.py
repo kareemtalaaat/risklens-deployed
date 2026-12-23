@@ -86,7 +86,7 @@ def main():
                  fontsize=19, color=MUTED)
         fig.text(0.06, 0.50, "Bank marketing campaign  |  45,211 customers  |  target: term-deposit subscription",
                  fontsize=14, color=INK)
-        fig.text(0.06, 0.44, "FastAPI scoring endpoint  \u00b7  Streamlit review screen  \u00b7  PSI/KS drift checks  \u00b7  23 tests",
+        fig.text(0.06, 0.44, "FastAPI scoring endpoint  \u00b7  Streamlit review screen  \u00b7  PSI/KS drift checks  \u00b7  21 tests",
                  fontsize=14, color=INK)
         fig.text(0.06, 0.14, "Prepared for the AMIT AI Engineer programme  \u00b7  December 2026",
                  fontsize=11, color=MUTED)
@@ -189,7 +189,7 @@ def main():
         ax.axhline(0.1, color=MUTED, ls=":", lw=1.2)
         ax.axhline(0.25, color=MUTED, ls="--", lw=1.2)
         ax.text(-0.42, 0.115, "watch 0.10", fontsize=9, color=MUTED, ha="left")
-        ax.text(-0.42, 0.265, "drift 0.25", fontsize=9, color=MUTED, ha="left")
+        ax.text(-0.42, 0.265, "drift 0.20", fontsize=9, color=MUTED, ha="left")
         ax.set_ylabel("PSI, balance feature")
         ax.spines[["top", "right"]].set_visible(False)
         ax.set_title("Simulated shifts, measured not asserted", fontsize=12, color=MUTED)

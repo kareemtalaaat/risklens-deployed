@@ -72,11 +72,13 @@ def log_prediction(request: CustomerRequest, probability: float, decision: str) 
     path.parent.mkdir(parents=True, exist_ok=True)
     record = {
         "scored_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "inputs": request.model_dump(),
-        "probability": round(probability, 6),
-        "threshold": STATE["threshold"],
-        "decision": decision,
-        "model": STATE.get("model_name", "risklens"),
+        "features": request.model_dump(),
+        "output": {
+            "probability": round(probability, 6),
+            "threshold": STATE["threshold"],
+            "decision": decision,
+            "model": STATE.get("model_name", "risklens"),
+        },
     }
     with path.open("a", encoding="utf-8") as handle:
         handle.write(json.dumps(record) + "\n")

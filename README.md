@@ -84,7 +84,7 @@ src/data.py            load, clean, split; asserts the leakage columns are absen
 src/train.py           CV over 4 candidates, pre-registered selection rule, cost scan, MLflow runs
 src/api.py             FastAPI: GET /health, POST /predict
 src/predict.py         batch scoring -> reports/predictions.jsonl
-monitoring/drift_check.py  PSI + KS against a stored reference; exit 1 on DRIFT
+monitoring/drift_check.py  PSI + KS against a stored reference; exit 1 on DRIFT (PSI_ALERT = 0.20)
 streamlit_app.py       single-customer review screen
 scripts/make_deck.py   builds reports/risklens-deployed-deck.pdf from the run artefacts
 tests/                 21 tests: API schema and refusals, prediction log, model sanity, leakage exclusion, drift logic
