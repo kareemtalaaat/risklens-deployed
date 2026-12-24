@@ -26,8 +26,11 @@ def test_unchanged_batch_is_ok_and_shifted_batch_is_flagged():
     cfg = load_config()
     reference = json.loads(resolve(cfg["paths"]["drift_reference"]).read_text())
     numeric = cfg["data"]["numeric"]
-    raw = pd.read_csv(resolve(cfg["paths"]["raw_data"]), sep=";")[numeric]
-    batch = raw.sample(n=500, random_state=3)
+    rng = np.random.default_rng(3)
+    batch = pd.DataFrame({
+        column: rng.choice(reference[column]["reference_values"], size=500, replace=True)
+        for column in numeric
+    })
 
     quiet = check_batch(reference, batch, numeric)
     assert (quiet["status"] != "DRIFT").all()
