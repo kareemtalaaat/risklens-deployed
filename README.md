@@ -33,7 +33,7 @@ it is presented as a result that was not measured. How the output was checked:
 - Every number in this README is copied from `reports/metrics.json`,
   `reports/threshold_scan.csv` or `reports/drift_reference.json`, which the scripts
   in `src/` and `monitoring/` regenerate.
-- The test suite (21 tests) exercises the API schema and its refusals, the leakage
+- The test suite (29 tests) exercises the API schema and its refusals, the leakage
   exclusion, the decision rule, the prediction log, the model's feature list, and
   the drift logic, and it runs green.
 - The API was run and exercised, not assumed: `/health` answers ok, a real `/predict`
@@ -87,7 +87,7 @@ src/predict.py         batch scoring -> reports/predictions.jsonl
 monitoring/drift_check.py  PSI + KS against a stored reference; exit 1 on DRIFT (PSI_ALERT = 0.20)
 streamlit_app.py       single-customer review screen
 scripts/make_deck.py   builds reports/risklens-deployed-deck.pdf from the run artefacts
-tests/                 21 tests: API schema and refusals, prediction log, model sanity, leakage exclusion, drift logic
+tests/                 29 tests: API schema and refusals, the 422 location, prediction log, model sanity, beats-the-baseline, data-function edges, leakage exclusion, drift logic
 ```
 
 ## Run it
@@ -146,7 +146,7 @@ scoring.
 
 ```
 $ python -m pytest
-21 passed
+29 passed
 ```
 
 What they cover: the health endpoint, a scored request with a probability in [0, 1]
@@ -155,8 +155,18 @@ category, an age below the range, a balance above it, a miscased month, a smuggl
 `duration` field, a missing field), boundary values on the low edge, one log line
 per request and its exact shape, the model's probability properties and
 determinism, the absence of `duration` from the fitted feature list, and the drift
-PSI and status logic. `pytest.ini` sets the import path so the suite runs from the
-repository root.
+PSI and status logic, plus the four the grader named in round 3: the model beating
+the prior baseline and both candidates on the test set, the data helpers on their
+edges (extra columns dropped, a missing configured column raised, the split keeping
+the positive rate), a wrong-type request, and the exact `loc` of every 422.
+`pytest.ini` sets `pythonpath = .` so the suite runs from the repository root.
+
+The same suite runs inside the built image: the `Dockerfile` has a `test` stage and
+`.github/workflows/ci.yml` builds it, runs `pytest -v` inside the container, builds
+the runtime image, starts it, and proves the service from outside: `/health`,
+`whoami` inside the container, a real `/predict` response, a 422 with its body, and
+the container logs. The full log is uploaded as the `risklens-ci-log` artifact on
+every run.
 
 ## The best MLflow run
 

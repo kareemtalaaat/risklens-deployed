@@ -1,0 +1,17 @@
+{
+  "age": 41,
+  "balance": 1200,
+  "day": 12,
+  "campaign": 2,
+  "pdays": -1,
+  "previous": 0,
+  "job": "management",
+  "marital": "married",
+  "education": "tertiary",
+  "default": "no",
+  "housing": "yes",
+  "loan": "no",
+  "contact": "cellular",
+  "month": "may",
+  "poutcome": "unknown"
+}
