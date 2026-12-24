@@ -5,6 +5,5 @@ __pycache__/
 mlruns/
 mlflow.db
 data/
-tests/
 docs/
 *.md
