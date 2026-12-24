@@ -28,4 +28,6 @@ HTTP/1.1 422 Unprocessable Entity
 == container logs ==
 ```
 
-The full job log is attached to the run as the `risklens-ci-log` artifact.
+The run page is `screenshots/ci_run.png`, the full job log is `ci_job_log.txt` (GitHub
+shows logs only to a signed-in account, so it is committed as text), and the same log
+is attached to the run as the `risklens-ci-log` artifact.
