@@ -213,11 +213,12 @@ from `config.toml` in about 100 seconds on one CPU core.
 
 ## What is not claimed
 
-- **The container was not run.** This build machine has no Docker daemon. The
-  `Dockerfile` is in the repo and its pip step is exercised in a clean virtual
-  environment, but the image itself was never built or started, so there is no
-  `whoami` evidence from a container. The public demo runs the Streamlit app directly,
-  not the image.
+- **The container runs on CI, not here.** This build machine has no Docker daemon.
+  `.github/workflows/ci.yml` builds the `test` stage, runs the suite inside it, builds
+  the runtime image, starts the container and prints `/health`, `whoami`, a real
+  prediction and the 422; `docs/ci_evidence.md` records one green run with its URL and
+  the log is the artifact on the run page. What is still not claimed is a hosted
+  deployment of the image: the public demo runs the Streamlit app directly.
 - **No fairness audit.** The dataset records no protected attributes, so one is not
   possible on this file. That is a limitation of the data, not an omission.
 - **No causal claim.** A high probability is not evidence that a call causes a
